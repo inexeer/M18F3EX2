@@ -42,15 +42,15 @@
             this.lblProjeto = new System.Windows.Forms.Label();
             this.lsbProjeto = new System.Windows.Forms.ListBox();
             this.tabCodigo = new System.Windows.Forms.TabPage();
-            this.epTudo = new System.Windows.Forms.ErrorProvider(this.components);
-            this.cbbProjetos = new System.Windows.Forms.ComboBox();
-            this.cbbLinguagens = new System.Windows.Forms.ComboBox();
-            this.lblProjetos = new System.Windows.Forms.Label();
-            this.lblLinguagens = new System.Windows.Forms.Label();
-            this.btnObter = new System.Windows.Forms.Button();
-            this.btnRemover = new System.Windows.Forms.Button();
-            this.txtRemover = new System.Windows.Forms.TextBox();
             this.lblRemover = new System.Windows.Forms.Label();
+            this.txtRemover = new System.Windows.Forms.TextBox();
+            this.btnRemover = new System.Windows.Forms.Button();
+            this.btnObter = new System.Windows.Forms.Button();
+            this.lblLinguagens = new System.Windows.Forms.Label();
+            this.lblProjetos = new System.Windows.Forms.Label();
+            this.cbbLinguagens = new System.Windows.Forms.ComboBox();
+            this.cbbProjetos = new System.Windows.Forms.ComboBox();
+            this.epTudo = new System.Windows.Forms.ErrorProvider(this.components);
             this.tabControl1.SuspendLayout();
             this.tabProjetos.SuspendLayout();
             this.tabCodigo.SuspendLayout();
@@ -192,54 +192,21 @@
             this.tabCodigo.Text = "Codigo";
             this.tabCodigo.UseVisualStyleBackColor = true;
             // 
-            // epTudo
+            // lblRemover
             // 
-            this.epTudo.ContainerControl = this;
+            this.lblRemover.AutoSize = true;
+            this.lblRemover.Location = new System.Drawing.Point(175, 98);
+            this.lblRemover.Name = "lblRemover";
+            this.lblRemover.Size = new System.Drawing.Size(81, 20);
+            this.lblRemover.TabIndex = 6;
+            this.lblRemover.Text = "Remover:";
             // 
-            // cbbProjetos
+            // txtRemover
             // 
-            this.cbbProjetos.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbbProjetos.FormattingEnabled = true;
-            this.cbbProjetos.Location = new System.Drawing.Point(23, 45);
-            this.cbbProjetos.Name = "cbbProjetos";
-            this.cbbProjetos.Size = new System.Drawing.Size(121, 28);
-            this.cbbProjetos.TabIndex = 0;
-            // 
-            // cbbLinguagens
-            // 
-            this.cbbLinguagens.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbbLinguagens.FormattingEnabled = true;
-            this.cbbLinguagens.Location = new System.Drawing.Point(179, 45);
-            this.cbbLinguagens.Name = "cbbLinguagens";
-            this.cbbLinguagens.Size = new System.Drawing.Size(121, 28);
-            this.cbbLinguagens.TabIndex = 1;
-            // 
-            // lblProjetos
-            // 
-            this.lblProjetos.AutoSize = true;
-            this.lblProjetos.Location = new System.Drawing.Point(19, 22);
-            this.lblProjetos.Name = "lblProjetos";
-            this.lblProjetos.Size = new System.Drawing.Size(67, 20);
-            this.lblProjetos.TabIndex = 2;
-            this.lblProjetos.Text = "Projeto:";
-            // 
-            // lblLinguagens
-            // 
-            this.lblLinguagens.AutoSize = true;
-            this.lblLinguagens.Location = new System.Drawing.Point(175, 22);
-            this.lblLinguagens.Name = "lblLinguagens";
-            this.lblLinguagens.Size = new System.Drawing.Size(96, 20);
-            this.lblLinguagens.TabIndex = 3;
-            this.lblLinguagens.Text = "Linguagem:";
-            // 
-            // btnObter
-            // 
-            this.btnObter.Location = new System.Drawing.Point(23, 102);
-            this.btnObter.Name = "btnObter";
-            this.btnObter.Size = new System.Drawing.Size(121, 45);
-            this.btnObter.TabIndex = 1;
-            this.btnObter.Text = "Obter total";
-            this.btnObter.UseVisualStyleBackColor = true;
+            this.txtRemover.Location = new System.Drawing.Point(179, 121);
+            this.txtRemover.Name = "txtRemover";
+            this.txtRemover.Size = new System.Drawing.Size(121, 26);
+            this.txtRemover.TabIndex = 5;
             // 
             // btnRemover
             // 
@@ -251,21 +218,55 @@
             this.btnRemover.UseVisualStyleBackColor = true;
             this.btnRemover.Click += new System.EventHandler(this.btnRemover_Click);
             // 
-            // txtRemover
+            // btnObter
             // 
-            this.txtRemover.Location = new System.Drawing.Point(179, 121);
-            this.txtRemover.Name = "txtRemover";
-            this.txtRemover.Size = new System.Drawing.Size(121, 26);
-            this.txtRemover.TabIndex = 5;
+            this.btnObter.Location = new System.Drawing.Point(23, 102);
+            this.btnObter.Name = "btnObter";
+            this.btnObter.Size = new System.Drawing.Size(121, 45);
+            this.btnObter.TabIndex = 1;
+            this.btnObter.Text = "Obter total";
+            this.btnObter.UseVisualStyleBackColor = true;
+            this.btnObter.Click += new System.EventHandler(this.btnObter_Click);
             // 
-            // lblRemover
+            // lblLinguagens
             // 
-            this.lblRemover.AutoSize = true;
-            this.lblRemover.Location = new System.Drawing.Point(175, 98);
-            this.lblRemover.Name = "lblRemover";
-            this.lblRemover.Size = new System.Drawing.Size(81, 20);
-            this.lblRemover.TabIndex = 6;
-            this.lblRemover.Text = "Remover:";
+            this.lblLinguagens.AutoSize = true;
+            this.lblLinguagens.Location = new System.Drawing.Point(175, 22);
+            this.lblLinguagens.Name = "lblLinguagens";
+            this.lblLinguagens.Size = new System.Drawing.Size(96, 20);
+            this.lblLinguagens.TabIndex = 3;
+            this.lblLinguagens.Text = "Linguagem:";
+            // 
+            // lblProjetos
+            // 
+            this.lblProjetos.AutoSize = true;
+            this.lblProjetos.Location = new System.Drawing.Point(19, 22);
+            this.lblProjetos.Name = "lblProjetos";
+            this.lblProjetos.Size = new System.Drawing.Size(67, 20);
+            this.lblProjetos.TabIndex = 2;
+            this.lblProjetos.Text = "Projeto:";
+            // 
+            // cbbLinguagens
+            // 
+            this.cbbLinguagens.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbbLinguagens.FormattingEnabled = true;
+            this.cbbLinguagens.Location = new System.Drawing.Point(179, 45);
+            this.cbbLinguagens.Name = "cbbLinguagens";
+            this.cbbLinguagens.Size = new System.Drawing.Size(121, 28);
+            this.cbbLinguagens.TabIndex = 1;
+            // 
+            // cbbProjetos
+            // 
+            this.cbbProjetos.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbbProjetos.FormattingEnabled = true;
+            this.cbbProjetos.Location = new System.Drawing.Point(23, 45);
+            this.cbbProjetos.Name = "cbbProjetos";
+            this.cbbProjetos.Size = new System.Drawing.Size(121, 28);
+            this.cbbProjetos.TabIndex = 0;
+            // 
+            // epTudo
+            // 
+            this.epTudo.ContainerControl = this;
             // 
             // Form_Main
             // 

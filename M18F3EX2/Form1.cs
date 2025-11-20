@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -59,6 +60,8 @@ namespace M18F3EX2
 
         public void UpdateComboBoxes()
         {
+            cbbLinguagens.Items.Clear();
+            cbbProjetos.Items.Clear();
             foreach (var proj in DataManager.Projetos)
             {
                 cbbProjetos.Items.Add(proj);
@@ -79,18 +82,83 @@ namespace M18F3EX2
             {
                 int count = 0;
                 epTudo.SetError(txtRemover, null);
-                for (int i = 0; i < lsbProjeto.Items.Count; i++)
+                List<string> itemsToRemove = new List<string>();
+                foreach (var item in lsbProjeto.Items)
                 {
-                    if (lsbProjeto.Items[i].ToString().Split(' ')[3].Substring(0, lsbProjeto.Items[i].ToString().Split(' ')[3].Length - 1).ToUpper() == txtRemover.Text.ToUpper())
+                    string linguagem = Regex.Replace(item.ToString(), "^.*Linguagem: ", "");
+                    linguagem = Regex.Replace(linguagem, ";.*$", "");
+                    if (linguagem.ToUpper() == txtRemover.Text.ToUpper())
                     {
-                        lsbProjeto.Items.RemoveAt(i);
-                        DataManager.Projetos.Remove(lsbProjeto.Items[i].ToString().Split(' ')[1].Substring(0, lsbProjeto.Items[i].ToString().Split(' ')[1].Length - 1).ToLower());
-                        count++;
+                        itemsToRemove.Add(item.ToString());
+                        string projeto = Regex.Replace(item.ToString(), "Projeto: ", "");
+                        projeto = Regex.Replace(projeto, ";.*$", "");
+                        DataManager.Projetos.Remove(projeto.ToLower());
                     }
+                }
+                foreach (var item in itemsToRemove)
+                {
+                    lsbProjeto.Items.Remove(item);
+                    count++;
                 }
                 txtRemover.Text = string.Empty;
                 MessageBox.Show($"Quantidade de projetos removidos: {count}");
                 UpdateComboBoxes();
+            }
+        }
+
+        private void btnObter_Click(object sender, EventArgs e)
+        {
+            if (cbbLinguagens.SelectedIndex != -1)
+            {
+                string linguagemSelecionada = cbbLinguagens.SelectedItem.ToString();
+                double durTotal = 0;
+                foreach (var item in lsbProjeto.Items)
+                {
+                    string linguagem = Regex.Replace(item.ToString(), "^.*Linguagem: ", "");
+                    linguagem = Regex.Replace(linguagem, ";.*$", "");
+                    if (linguagem.ToLower() == linguagemSelecionada.ToLower())
+                    {
+                        string duracao = Regex.Replace(item.ToString(), "^.*Duração: ", "");
+                        int horas = Convert.ToInt32(Regex.Replace(duracao, "h.*$", ""));
+                        string minutos = Regex.Replace(duracao, "^.*h ", "");
+                        minutos = Regex.Replace(minutos, "m.*$", "");
+                        durTotal += horas * 60 + Convert.ToInt32(minutos);
+                    }
+                }
+                string dur = String.Format("{0:f2}", durTotal / 60);
+                MessageBox.Show($"Linguagem selecionada: {linguagemSelecionada}\nTotal: {dur} horas");
+            }
+            if (cbbProjetos.SelectedIndex != -1)
+            {
+                string projetoSelecionado = cbbProjetos.SelectedItem.ToString();
+                double durTotal = 0;
+                List<string> linguagens = new List<string>();
+                foreach (var item in lsbProjeto.Items)
+                {
+                    string projeto = Regex.Replace(item.ToString(), "Projeto: ", "");
+                    projeto = Regex.Replace(projeto, ";.*$", "");
+                    if (projeto.ToLower() == projetoSelecionado.ToLower())
+                    {
+                        string duracao = Regex.Replace(item.ToString(), "^.*Duração: ", "");
+                        int horas = Convert.ToInt32(Regex.Replace(duracao, "h.*$", ""));
+                        string minutos = Regex.Replace(duracao, "^.*h ", "");
+                        minutos = Regex.Replace(minutos, "m.*$", "");
+                        durTotal += horas * 60 + Convert.ToInt32(minutos);
+                        string linguagem = Regex.Replace(item.ToString(), "^.*Linguagem: ", "");
+                        linguagem = Regex.Replace(linguagem, ";.*$", "");
+                        linguagens.Add(linguagem);
+                    }
+                }
+                string linguas = "";
+                foreach (var ling in linguagens)
+                {
+                    linguas += ling + " ";
+                }
+
+                string dur = String.Format("{0:f2}", durTotal / 60);
+
+                MessageBox.Show($"Projeto selecionado: {projetoSelecionado}, Duração total: {dur} horas\n" +
+                    $"Linguagens: {linguas}");
             }
         }
     }
